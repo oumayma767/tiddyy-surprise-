@@ -1,6 +1,4 @@
 
-
-
 <!DOCTYPE html>
 <html lang="ar">
 <head>
@@ -16,18 +14,7 @@
 html {
   scroll-behavior: smooth;
 }
-<audio id="music" autoplay>
-  <source src="Harry%20Styles%20-%20Coming%20Up%20Roses%20(Official%20Lyric%20Video).mp4" type="video/mp4">
-</audio>
 
-<script>
-  const music = document.getElementById("music");
-
-  music.addEventListener("loadedmetadata", () => {
-    music.currentTime = 203;
-    music.play();
-  });
-</script>
 body {
   margin: 0;
   padding: 20px 12px 60px;
@@ -80,6 +67,10 @@ h1 {
 </head>
 
 <body>
+
+<audio id="music" preload="auto">
+  <source src="Harry%20Styles%20-%20Coming%20Up%20Roses%20(Official%20Lyric%20Video).mp4" type="audio/mp4">
+</audio>
 
 <h1>Our Little Memories ❤️</h1>
 
@@ -149,6 +140,8 @@ memories.forEach((memory, index) => {
     video.src = memory.file;
     video.controls = false;
     video.playsInline = true;
+    video.setAttribute("webkit-playsinline", "");
+    video.muted = true;
     video.preload = "auto";
     frame.appendChild(video);
   }
@@ -156,31 +149,27 @@ memories.forEach((memory, index) => {
   film.appendChild(frame);
 });
 
+const music = document.getElementById("music");
+
 let current = 0;
-let timer = null;
-let scrolling = false;
+let started = false;
 
 function goToNext() {
   if (current >= memories.length) return;
 
   const frame = document.getElementById("memory-" + current);
 
-  scrolling = true;
-
   frame.scrollIntoView({
     behavior: "smooth",
     block: "center"
   });
 
-  setTimeout(() => {
-    scrolling = false;
-  }, 900);
-
   if (memories[current].type === "photo") {
-    timer = setTimeout(() => {
+    setTimeout(() => {
       current++;
       goToNext();
     }, 2000);
+
   } else {
     const video = frame.querySelector("video");
 
@@ -191,25 +180,30 @@ function goToNext() {
 
     video.play().catch(() => {
       video.controls = true;
-      video.muted = true;
-      video.play().catch(() => {});
     });
   }
 }
 
 function startFilm() {
-  if (current === 0) {
-    goToNext();
-  }
+  if (started) return;
+
+  started = true;
+
+  music.currentTime = 203;
+
+  music.play().catch(() => {
+    console.log("Music could not start");
+  });
+
+  goToNext();
 }
 
-// أول لمسة من الزائرة تسمح بتشغيل الفيديوهات تلقائياً على iPhone
-document.addEventListener("click", function begin() {
-  startFilm();
-  document.removeEventListener("click", begin);
-}, {once: true});
+document.addEventListener("click", startFilm, {once: true});
 
 </script>
 
 </body>
 </html>
+
+
+
