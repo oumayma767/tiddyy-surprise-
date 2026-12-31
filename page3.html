@@ -1,1 +1,156 @@
 
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Memories ❤️</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: linear-gradient(145deg, #5b0b25, #a52243, #6b102c);
+    color: #ffe8d4;
+    font-family: Georgia, serif;
+    text-align: center;
+    min-height: 100vh;
+    padding: 35px 12px;
+}
+
+h1 {
+    color: #f5d69e;
+    font-size: 32px;
+    margin-bottom: 12px;
+}
+
+.intro {
+    margin-bottom: 35px;
+    color: #ffe4dc;
+    font-style: italic;
+}
+
+.film {
+    max-width: 480px;
+    margin: auto;
+    background: #211318;
+    padding: 22px 13px;
+    border-left: 8px dashed #d4ad78;
+    border-right: 8px dashed #d4ad78;
+    border-radius: 5px;
+}
+
+.memory {
+    background: #f1dfc8;
+    padding: 9px;
+    margin: 22px 0;
+    border-radius: 3px;
+    box-shadow: 0 5px 18px #0005;
+}
+
+.memory img,
+.memory video {
+    width: 100%;
+    display: block;
+    max-height: 430px;
+    object-fit: contain;
+    background: #210d15;
+}
+
+.memory video {
+    max-height: 430px;
+}
+
+.end {
+    color: #f5d69e;
+    font-size: 24px;
+    margin: 35px 0 15px;
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>Our Little Memories 🎞️</h1>
+<p class="intro">Every moment with you is special ❤️</p>
+
+<div class="film" id="film"></div>
+
+<div class="end">To be continued... ❤️</div>
+
+<script>
+const photos = [
+"IMG_5455.jpeg",
+"IMG_5462.jpeg",
+"IMG_5463.jpeg",
+"IMG_5464.jpeg",
+"IMG_5465.jpeg",
+"IMG_5466.jpeg",
+"IMG_5468.jpeg",
+"IMG_5469.jpeg",
+"IMG_5470.jpeg",
+"IMG_5472.jpeg",
+"IMG_5474.jpeg",
+"IMG_5475.jpeg",
+"IMG_5476.jpeg",
+"IMG_5481.JPG",
+"IMG_5481.jpeg",
+"IMG_5485.jpeg"
+];
+
+const videos = [
+"0125FA5C-2F2D-40E4-85E1-4A60EB74E84F.mov",
+"279D6EED-C700-48D8-814A-80B5799BED00.mov",
+"335864DB-F31F-436B-9133-A0D80F47CF43.mp4",
+"5E675E06-35A3-448F-B6FB-0A3917A8E385.mov",
+"8424B45F-8D57-47AD-B7D3-00AAC0A8EF61.mov",
+"8948FEEC-4FA1-4C64-B46D-5F5909D6E542.mov",
+"B75C9C90-25B7-4B78-8BD0-FE38D590FADC.mov",
+"C82FA4AD-A73E-4EB1-BC15-21678EB0A583.mov",
+"D756880A-0697-42DE-AEBC-80010258BB34.mov",
+"E2830BF3-8348-4122-906E-0E14F50D33AC.mov",
+"IMG_4833.mov"
+];
+
+const film = document.getElementById("film");
+
+const total = Math.max(photos.length, videos.length);
+
+for (let i = 0; i < total; i++) {
+
+    if (photos[i]) {
+        const frame = document.createElement("div");
+        frame.className = "memory";
+
+        const img = document.createElement("img");
+        img.src = "images/" + photos[i];
+        img.alt = "Our memory";
+
+        frame.appendChild(img);
+        film.appendChild(frame);
+    }
+
+    if (videos[i]) {
+        const frame = document.createElement("div");
+        frame.className = "memory";
+
+        const video = document.createElement("video");
+        video.src = "images/" + videos[i];
+        video.controls = true;
+        video.playsInline = true;
+        video.preload = "metadata";
+
+        frame.appendChild(video);
+        film.appendChild(frame);
+    }
+}
+</script>
+
+</body>
+</html>
