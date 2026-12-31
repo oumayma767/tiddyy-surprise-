@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -52,24 +53,49 @@
         }
 
         .heart {
-            font-size: 35px;
+            display: inline-block;
             margin-top: 25px;
+            font-size: 48px;
+            color: #f6d69b;
+            text-decoration: none;
             animation: beat 1.5s infinite;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .heart:active {
+            transform: scale(1.4);
+        }
+
+        .hint {
+            margin-top: 12px;
+            font-size: 13px;
+            color: #f6d69b;
+            letter-spacing: 2px;
         }
 
         .sparkle {
             position: absolute;
             color: #f6d69b;
             animation: twinkle 2s infinite alternate;
+            pointer-events: none;
         }
 
         @keyframes appear {
-            from { opacity: 0; transform: translateY(25px); }
-            to { opacity: 1; transform: translateY(0); }
+            from {
+                opacity: 0;
+                transform: translateY(25px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
 
         @keyframes beat {
-            50% { transform: scale(1.2); }
+            50% {
+                transform: scale(1.2);
+            }
         }
 
         @keyframes twinkle {
@@ -87,7 +113,9 @@
     <div class="sparkle" style="bottom:15%; right:15%;">✦</div>
 
     <div class="container">
+
         <div class="year">2027</div>
+
         <h1>Happy New Year</h1>
 
         <div class="message">
@@ -95,7 +123,10 @@
             يا Tiddyyy ❤️
         </div>
 
-        <div class="heart">♡</div>
+        <a href="page2.html" class="heart">♡</a>
+
+        <div class="hint">TAP THE HEART</div>
+
     </div>
 
 </body>
