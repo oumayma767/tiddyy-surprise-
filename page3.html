@@ -130,12 +130,12 @@ memories.forEach((memory, index) => {
 
   if (memory.type === "photo") {
     const img = document.createElement("img");
-    img.src = "images/" + memory.file;
+    img.src = memory.file;
     img.alt = "Our memory";
     frame.appendChild(img);
   } else {
     const video = document.createElement("video");
-    video.src = "images/" + memory.file;
+    video.src = memory.file;
     video.controls = false;
     video.playsInline = true;
     video.preload = "auto";
