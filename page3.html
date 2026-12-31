@@ -258,10 +258,10 @@ function startFilm() {
   // نبدأ تشغيل الملف بعد ضغطة المستخدم
   // وننتقل إلى 3:23 وقت اللي تكون معلومات الملف جاهزة
   if (music.readyState >= 1) {
-    music.currentTime = 50;
+    music.currentTime = 100;
   } else {
     music.addEventListener("loadedmetadata", () => {
-      music.currentTime = 50;
+      music.currentTime = 100;
     }, { once: true });
   }
 
