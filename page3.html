@@ -1,7 +1,8 @@
 
 
+
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ar">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,82 +10,74 @@
 
 <style>
 * {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-    background: linear-gradient(145deg, #5b0b25, #a52243, #6b102c);
-    color: #ffe8d4;
-    font-family: Georgia, serif;
-    text-align: center;
-    min-height: 100vh;
-    padding: 35px 12px;
+  margin: 0;
+  padding: 20px 12px 60px;
+  background: linear-gradient(160deg, #390512, #78152d, #430817);
+  color: #f8e6c9;
+  font-family: Georgia, serif;
 }
 
 h1 {
-    color: #f5d69e;
-    font-size: 32px;
-    margin-bottom: 12px;
+  text-align: center;
+  color: #f2d5a3;
+  font-size: 28px;
+  margin: 15px 0 30px;
 }
 
-.intro {
-    margin-bottom: 35px;
-    color: #ffe4dc;
-    font-style: italic;
-}
-
-.film {
-    max-width: 480px;
-    margin: auto;
-    background: #211318;
-    padding: 22px 13px;
-    border-left: 8px dashed #d4ad78;
-    border-right: 8px dashed #d4ad78;
-    border-radius: 5px;
+#film {
+  max-width: 440px;
+  margin: auto;
+  padding: 12px;
+  border-left: 7px dashed #d9b77d;
+  border-right: 7px dashed #d9b77d;
+  background: rgba(20, 0, 8, 0.25);
 }
 
 .memory {
-    background: #f1dfc8;
-    padding: 9px;
-    margin: 22px 0;
-    border-radius: 3px;
-    box-shadow: 0 5px 18px #0005;
+  margin: 0 auto 22px;
+  padding: 9px;
+  background: #f3e4c8;
+  border: 3px solid #c69a59;
+  border-radius: 3px;
+  scroll-margin-top: 20px;
 }
 
 .memory img,
 .memory video {
-    width: 100%;
-    display: block;
-    max-height: 430px;
-    object-fit: contain;
-    background: #210d15;
-}
-
-.memory video {
-    max-height: 430px;
+  display: block;
+  width: 100%;
+  max-height: 65vh;
+  object-fit: contain;
+  background: #26030d;
 }
 
 .end {
-    color: #f5d69e;
-    font-size: 24px;
-    margin: 35px 0 15px;
+  text-align: center;
+  color: #f5d9a8;
+  font-size: 24px;
+  padding: 35px 10px;
 }
-
 </style>
 </head>
 
 <body>
 
-<h1>Our Little Memories 🎞️</h1>
-<p class="intro">Every moment with you is special ❤️</p>
+<h1>Our Little Memories ❤️</h1>
 
-<div class="film" id="film"></div>
+<div id="film"></div>
 
-<div class="end">To be continued... ❤️</div>
+<div class="end">The End ❤️</div>
 
 <script>
+
 const photos = [
 "IMG_5455.jpeg",
 "IMG_5462.jpeg",
@@ -118,38 +111,93 @@ const videos = [
 "IMG_4833.mov"
 ];
 
+const memories = [];
+
+for (let i = 0; i < photos.length; i++) {
+  memories.push({type: "photo", file: photos[i]});
+
+  if (videos[i]) {
+    memories.push({type: "video", file: videos[i]});
+  }
+}
+
 const film = document.getElementById("film");
 
-const total = Math.max(photos.length, videos.length);
+memories.forEach((memory, index) => {
+  const frame = document.createElement("section");
+  frame.className = "memory";
+  frame.id = "memory-" + index;
 
-for (let i = 0; i < total; i++) {
+  if (memory.type === "photo") {
+    const img = document.createElement("img");
+    img.src = "images/" + memory.file;
+    img.alt = "Our memory";
+    frame.appendChild(img);
+  } else {
+    const video = document.createElement("video");
+    video.src = "images/" + memory.file;
+    video.controls = false;
+    video.playsInline = true;
+    video.preload = "auto";
+    frame.appendChild(video);
+  }
 
-    if (photos[i]) {
-        const frame = document.createElement("div");
-        frame.className = "memory";
+  film.appendChild(frame);
+});
 
-        const img = document.createElement("img");
-        img.src = "images/" + photos[i];
-        img.alt = "Our memory";
+let current = 0;
+let timer = null;
+let scrolling = false;
 
-        frame.appendChild(img);
-        film.appendChild(frame);
-    }
+function goToNext() {
+  if (current >= memories.length) return;
 
-    if (videos[i]) {
-        const frame = document.createElement("div");
-        frame.className = "memory";
+  const frame = document.getElementById("memory-" + current);
 
-        const video = document.createElement("video");
-        video.src = "images/" + videos[i];
-        video.controls = true;
-        video.playsInline = true;
-        video.preload = "metadata";
+  scrolling = true;
 
-        frame.appendChild(video);
-        film.appendChild(frame);
-    }
+  frame.scrollIntoView({
+    behavior: "smooth",
+    block: "center"
+  });
+
+  setTimeout(() => {
+    scrolling = false;
+  }, 900);
+
+  if (memories[current].type === "photo") {
+    timer = setTimeout(() => {
+      current++;
+      goToNext();
+    }, 2000);
+  } else {
+    const video = frame.querySelector("video");
+
+    video.onended = () => {
+      current++;
+      goToNext();
+    };
+
+    video.play().catch(() => {
+      video.controls = true;
+      video.muted = true;
+      video.play().catch(() => {});
+    });
+  }
 }
+
+function startFilm() {
+  if (current === 0) {
+    goToNext();
+  }
+}
+
+// أول لمسة من الزائرة تسمح بتشغيل الفيديوهات تلقائياً على iPhone
+document.addEventListener("click", function begin() {
+  startFilm();
+  document.removeEventListener("click", begin);
+}, {once: true});
+
 </script>
 
 </body>
