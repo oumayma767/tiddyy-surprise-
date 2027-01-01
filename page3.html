@@ -208,6 +208,9 @@ memories.forEach((memory, index) => {
 // الانتقال بين الذكريات
 function goToNext() {
   if (current >= memories.length) {
+  window.location.href = "page4.html";
+  return;
+ {
     document.getElementById("end").scrollIntoView({
       behavior: "smooth",
       block: "center"
