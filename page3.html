@@ -90,6 +90,18 @@ h1 {
   font-size: 14px;
   margin: 12px;
 }
+
+#lastButton {
+  margin-top: 25px;
+  padding: 15px 28px;
+  border: 2px solid #d9b77d;
+  border-radius: 30px;
+  background: #f3e4c8;
+  color: #590d20;
+  font-size: 17px;
+  font-family: Georgia, serif;
+  cursor: pointer;
+}
 </style>
 </head>
 
@@ -106,7 +118,17 @@ h1 {
 
 <div id="film"></div>
 
-<div class="end" id="end">The End ❤️</div>
+<div class="end" id="end" style="display:none;">
+  <div>The End ❤️</div>
+  <p style="font-size:17px;">
+    But wait... there's one last thing.
+  </p>
+
+  <button id="lastButton"
+    onclick="window.location.href='page4.html'">
+    One last thing… ❤️
+  </button>
+</div>
 
 <script>
 const photos = [
@@ -142,7 +164,6 @@ const videos = [
   "IMG_4833.mov"
 ];
 
-// كل تصويرة وبعدها الفيديو متاعها
 const memories = [];
 
 for (let i = 0; i < photos.length; i++) {
@@ -157,11 +178,11 @@ const film = document.getElementById("film");
 const music = document.getElementById("music");
 const startButton = document.getElementById("startButton");
 const message = document.getElementById("message");
+const end = document.getElementById("end");
 
 let current = 0;
 let started = false;
 
-// إنشاء الذكريات
 memories.forEach((memory, index) => {
   const frame = document.createElement("section");
   frame.className = "memory";
@@ -171,12 +192,22 @@ memories.forEach((memory, index) => {
     const img = document.createElement("img");
     img.src = memory.file;
     img.alt = "Our memory";
+
     img.onerror = () => {
       frame.innerHTML =
         '<div class="error">Photo not found:<br>' +
         memory.file + '</div>';
+
+      if (current === index) {
+        setTimeout(() => {
+          current++;
+          goToNext();
+        }, 2000);
+      }
     };
+
     frame.appendChild(img);
+
   } else {
     const video = document.createElement("video");
     video.src = memory.file;
@@ -191,12 +222,12 @@ memories.forEach((memory, index) => {
         '<div class="error">Video could not load:<br>' +
         memory.file + '</div>';
 
-      setTimeout(() => {
-        if (current === index) {
+      if (current === index) {
+        setTimeout(() => {
           current++;
           goToNext();
-        }
-      }, 2000);
+        }, 2000);
+      }
     };
 
     frame.appendChild(video);
@@ -207,19 +238,22 @@ memories.forEach((memory, index) => {
 
 // الانتقال بين الذكريات
 function goToNext() {
+
   if (current >= memories.length) {
-  window.location.href = "page4.html";
-  return;
- {
-    document.getElementById("end").scrollIntoView({
+    end.style.display = "block";
+
+    end.scrollIntoView({
       behavior: "smooth",
       block: "center"
     });
+
     message.textContent = "The End ❤️";
     return;
   }
 
   const frame = document.getElementById("memory-" + current);
+
+  if (!frame) return;
 
   frame.scrollIntoView({
     behavior: "smooth",
@@ -227,17 +261,23 @@ function goToNext() {
   });
 
   if (memories[current].type === "photo") {
+
     setTimeout(() => {
       current++;
       goToNext();
     }, 2000);
 
   } else {
+
     const video = frame.querySelector("video");
 
-    if (!video) return;
+    if (!video) {
+      current++;
+      goToNext();
+      return;
+    }
 
-    goToNext() = () => {
+    video.onended = () => {
       current++;
       goToNext();
     };
@@ -245,7 +285,6 @@ function goToNext() {
     video.play().catch(() => {
       message.textContent =
         "اضغطي على الفيديو باش يبدأ، وبعد ما يكمل نكملوا ❤️";
-      video.controls = true;
     });
   }
 }
@@ -258,8 +297,6 @@ function startFilm() {
   startButton.style.display = "none";
   message.textContent = "Our memories ❤️";
 
-  // نبدأ تشغيل الملف بعد ضغطة المستخدم
-  // وننتقل إلى 3:23 وقت اللي تكون معلومات الملف جاهزة
   if (music.readyState >= 1) {
     music.currentTime = 180;
   } else {
@@ -283,3 +320,4 @@ startButton.addEventListener("click", startFilm);
 
 </body>
 </html>
+
