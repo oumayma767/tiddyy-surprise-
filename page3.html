@@ -237,7 +237,7 @@ function goToNext() {
 
     if (!video) return;
 
-    video.onended = () => {
+    goToNext() = () => {
       current++;
       goToNext();
     };
